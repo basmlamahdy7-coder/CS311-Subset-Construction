@@ -1,0 +1,55 @@
+# Sample Input and Output
+
+## Sample Input
+
+NFA:
+- States: q0, q1
+- Alphabet: 0, 1
+- Start state: q0
+- Final state: q1
+
+Transitions:
+- q0 --0--> q0
+- q0 --1--> q0, q1
+- q1 has no outgoing transitions
+
+## Expected Output
+
+Traditional Subset Construction:
+- Number of DFA states: 2
+- Start state: {q0}
+- Final state: {q0, q1}
+
+Simulation-Based Reduction:
+- Number of DFA states: 2
+- Start state: {q0}
+- Final state: {q0, q1}
+
+Language equivalence: True
+
+## Sample Test Results
+
+| Input | Expected Result |
+|---|---|
+| Empty string | Rejected |
+| 0 | Rejected |
+| 1 | Accepted |
+| 01 | Accepted |
+| 101 | Accepted |
+| 10 | Rejected |
+| 110 | Rejected |
+| 111 | Accepted |
+
+## Unit Testing
+
+Command:
+`py -m unittest discover -s test_cases -v`
+
+Result:
+- Ran 4 tests
+- All tests passed
+- Status: OK
+
+## Observation
+
+The simulation-based reduction did not remove any states in this example. Both constructions produced equivalent DFAs with two states.
